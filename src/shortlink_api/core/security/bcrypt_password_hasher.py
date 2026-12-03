@@ -17,7 +17,7 @@ class BcryptPasswordHasher(PasswordHasher):
         super().__init__()
 
     def hash(self, plain_password: str ) -> str:
-        hashed = bcrypt.hashpw(plain_password, bcrypt.gensalt(self._rounds))
+        hashed = bcrypt.hashpw(_prehash(plain_password), bcrypt.gensalt(self._rounds))
         return hashed.decode("utf-8")
 
     def matches(self, plain_password: str, hashed_password: str) -> bool:

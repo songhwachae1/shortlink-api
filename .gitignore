@@ -43,3 +43,5 @@ Thumbs.db
 *.log
 # Task briefs
 docs/task/
+
+CLAUDE.md
