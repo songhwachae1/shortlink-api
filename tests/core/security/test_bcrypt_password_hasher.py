@@ -52,17 +52,20 @@ def test_hash_is_salted(hasher):
 
 def test_matches_correct_password(hasher):
     """matches() returns True for the password that was hashed."""
-    pytest.skip("TODO")
+    pw = "plain_password"
+    assert hasher.matches(pw, hasher.hash(pw))
 
 
 def test_rejects_wrong_password(hasher):
     """matches() returns False for a different password."""
-    pytest.skip("TODO")
+    result = hasher.matches("wrong_password", hasher.hash("password"))
+    assert result is False
 
 
 def test_is_case_sensitive(hasher):
     """'Secret' and 'secret' are different passwords."""
-    pytest.skip("TODO")
+    result = hasher.matches("Secret", hasher.hash("secret"))
+    assert result is False
 
 
 @pytest.mark.parametrize(
