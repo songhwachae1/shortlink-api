@@ -77,7 +77,7 @@ POST /links/{code}/claim
 
 ## Authentication
 
-- **JWT, ES256** (asymmetric signing)
+- **JWT, HS256**
 - **Access token TTL: 15 minutes**
 - **Refresh token TTL: 7 days**
 - Access token payload carries at minimum `sub` (user id) and `exp`
